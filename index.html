@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EF">
+<title>روتيني — رفيقة العادات اليومية</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== Header / Sun-Arc Signature ===== -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-greeting">
+        <p class="eyebrow" id="hijri-date">روتيني</p>
+        <h1 id="greeting-text">صباح الفل ✨</h1>
+      </div>
+      <button class="icon-btn" id="open-progress-btn" aria-label="التقدم">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19V10M12 19V5M20 19V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="sun-arc-wrap" id="sun-arc-wrap">
+      <svg viewBox="0 0 200 120" class="sun-arc-svg" id="sun-arc-svg" aria-hidden="true">
+        <!-- track arcs -->
+        <path class="arc-track" d="M14,106 A86,86 0 0,1 70,18.8" />
+        <path class="arc-track" d="M73,17.5 A86,86 0 0,1 127,17.5" />
+        <path class="arc-track" d="M130,18.8 A86,86 0 0,1 186,106" />
+        <!-- progress arcs (stroke-dasharray set by JS) -->
+        <path class="arc-progress arc-morning" id="arc-morning" d="M14,106 A86,86 0 0,1 70,18.8" />
+        <path class="arc-progress arc-allday" id="arc-allday" d="M73,17.5 A86,86 0 0,1 127,17.5" />
+        <path class="arc-progress arc-evening" id="arc-evening" d="M130,18.8 A86,86 0 0,1 186,106" />
+      </svg>
+      <div class="sun-arc-center">
+        <span class="sun-arc-pct" id="sun-arc-pct">٪۰</span>
+        <span class="sun-arc-label">إنجاز النهاردة</span>
+      </div>
+      <div class="arc-legend">
+        <span class="legend-item legend-morning">🌅 صباح</span>
+        <span class="legend-item legend-allday">☀️ طول اليوم</span>
+        <span class="legend-item legend-evening">🌙 مساء</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Calendar Strip ===== -->
+  <nav class="cal-strip" id="cal-strip" aria-label="التقويم"></nav>
+
+  <!-- ===== Main scroll area ===== -->
+  <main class="main-scroll" id="view-today">
+
+    <section class="band" data-band="morning">
+      <div class="band-head">
+        <span class="band-dot dot-morning"></span>
+        <h2>الصباح</h2>
+        <span class="band-count" id="count-morning"></span>
+      </div>
+      <ul class="habit-list" id="list-morning"></ul>
+    </section>
+
+    <section class="band" data-band="evening">
+      <div class="band-head">
+        <span class="band-dot dot-evening"></span>
+        <h2>المساء</h2>
+        <span class="band-count" id="count-evening"></span>
+      </div>
+      <ul class="habit-list" id="list-evening"></ul>
+    </section>
+
+    <section class="band" data-band="allday">
+      <div class="band-head">
+        <span class="band-dot dot-allday"></span>
+        <h2>طول اليوم</h2>
+        <span class="band-count" id="count-allday"></span>
+      </div>
+      <ul class="habit-list" id="list-allday"></ul>
+    </section>
+
+    <section class="band agenda-band">
+      <div class="band-head">
+        <span class="band-dot dot-agenda"></span>
+        <h2>مهام النهاردة</h2>
+        <span class="band-count" id="count-agenda"></span>
+      </div>
+      <p class="band-sub">عادات أسبوعية وشهرية ودورية، بتتجدد كل يوم حسب ميعادها</p>
+      <ul class="habit-list agenda-list" id="list-agenda"></ul>
+      <p class="empty-note" id="agenda-empty" hidden>مفيش حاجة مستحقة النهاردة من القسم ده 🌿</p>
+    </section>
+
+    <div class="scroll-spacer"></div>
+  </main>
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="today">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 7-1 1v9h-6v-6H10v6H4v-9l-1-1 9-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>النهاردة</span>
+    </button>
+    <button class="nav-btn" data-view="habits">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>عاداتي</span>
+    </button>
+    <button class="nav-btn" data-view="progress">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>التقدم</span>
+    </button>
+  </nav>
+
+  <!-- ===== Habits Management View ===== -->
+  <main class="main-scroll view-hidden" id="view-habits">
+    <div class="view-header">
+      <h2>عاداتي</h2>
+      <button class="primary-btn" id="add-habit-btn">+ عادة جديدة</button>
+    </div>
+    <div class="manage-list" id="manage-list"></div>
+    <div class="scroll-spacer"></div>
+  </main>
+
+  <!-- ===== Progress View ===== -->
+  <main class="main-scroll view-hidden" id="view-progress">
+    <div class="view-header">
+      <h2>التقدم</h2>
+    </div>
+    <div class="progress-cards">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-streak">0</span>
+        <span class="stat-label">يوم متتالي 🔥</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-week">0٪</span>
+        <span class="stat-label">إنجاز الأسبوع ده</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label">إجمالي العادات المنجزة</span>
+      </div>
+    </div>
+    <h3 class="section-title">آخر 8 أسابيع</h3>
+    <div class="heatmap" id="heatmap"></div>
+    <h3 class="section-title">حسب القسم</h3>
+    <div class="category-bars" id="category-bars"></div>
+    <div class="scroll-spacer"></div>
+  </main>
+
+</div>
+
+<!-- ===== Habit Editor Modal ===== -->
+<div class="modal-overlay" id="modal-overlay" hidden>
+  <div class="modal" id="habit-modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modal-title">عادة جديدة</h3>
+      <button class="icon-btn" id="modal-close">✕</button>
+    </div>
+
+    <form id="habit-form" class="modal-body">
+      <label class="field">
+        <span>اسم العادة</span>
+        <input type="text" id="f-name" required placeholder="مثلاً: غسول الوش">
+      </label>
+
+      <label class="field">
+        <span>أيقونة (إيموجي اختياري)</span>
+        <input type="text" id="f-icon" maxlength="4" placeholder="🌿">
+      </label>
+
+      <label class="field">
+        <span>القسم</span>
+        <select id="f-category">
+          <option value="نظافة">نظافة</option>
+          <option value="شكل وجمال">شكل وجمال</option>
+          <option value="رياضة">رياضة</option>
+          <option value="تغذية">تغذية</option>
+          <option value="نوم">نوم</option>
+          <option value="نفسي">نفسي</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>التكرار</span>
+        <select id="f-frequency">
+          <option value="daily">يومي</option>
+          <option value="weekdays">أيام محددة بالأسبوع</option>
+          <option value="weekly_count">عدد مرات بالأسبوع (أي يوم)</option>
+          <option value="monthly_date">شهري بتاريخ معين</option>
+          <option value="interval">كل عدد أيام معين</option>
+        </select>
+      </label>
+
+      <!-- conditional: daily -> time band -->
+      <fieldset class="field" id="grp-timeband">
+        <span>وقتها</span>
+        <div class="seg-control">
+          <button type="button" class="seg-opt active" data-val="morning">صباحاً</button>
+          <button type="button" class="seg-opt" data-val="evening">مساءً</button>
+          <button type="button" class="seg-opt" data-val="allday">طول اليوم</button>
+        </div>
+      </fieldset>
+
+      <!-- conditional: weekdays -->
+      <fieldset class="field" id="grp-weekdays" hidden>
+        <span>الأيام</span>
+        <div class="weekday-picker">
+          <button type="button" class="wd-opt" data-val="0">حد</button>
+          <button type="button" class="wd-opt" data-val="1">اتنين</button>
+          <button type="button" class="wd-opt" data-val="2">تلات</button>
+          <button type="button" class="wd-opt" data-val="3">أربع</button>
+          <button type="button" class="wd-opt" data-val="4">خميس</button>
+          <button type="button" class="wd-opt" data-val="5">جمعة</button>
+          <button type="button" class="wd-opt" data-val="6">سبت</button>
+        </div>
+      </fieldset>
+
+      <!-- conditional: weekly_count -->
+      <label class="field" id="grp-weeklycount" hidden>
+        <span>كام مرة في الأسبوع؟</span>
+        <input type="number" id="f-weeklycount" min="1" max="7" value="1">
+      </label>
+
+      <!-- conditional: monthly_date -->
+      <label class="field" id="grp-monthlydate" hidden>
+        <span>يوم كام في الشهر؟</span>
+        <input type="number" id="f-monthlydate" min="1" max="31" value="1">
+      </label>
+
+      <!-- conditional: interval -->
+      <label class="field" id="grp-interval" hidden>
+        <span>كل كام يوم؟</span>
+        <input type="number" id="f-interval" min="1" max="90" value="14">
+      </label>
+
+      <!-- choice-type (only one of several options needed) -->
+      <fieldset class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="f-ischoice">
+          <span>عادة باختيارات (يكفي إنجاز اختيار واحد بس — زي الرياضة)</span>
+        </label>
+        <div id="grp-choices" hidden>
+          <div id="choices-list" class="choices-list"></div>
+          <button type="button" class="ghost-btn" id="add-choice-btn">+ إضافة اختيار</button>
+        </div>
+      </fieldset>
+
+      <div class="modal-actions">
+        <button type="button" class="danger-btn" id="delete-habit-btn" hidden>حذف العادة</button>
+        <button type="submit" class="primary-btn">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

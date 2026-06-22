@@ -1,0 +1,16 @@
+{
+  "name": "روتيني — رفيقة العادات اليومية",
+  "short_name": "روتيني",
+  "description": "تتبع روتينك اليومي والأسبوعي والشهري في تطبيق واحد",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF6EF",
+  "theme_color": "#FBF6EF",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
